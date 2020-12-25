@@ -1,5 +1,5 @@
 ## Disclaimer:
-1. You are strongly discouraged from using any modding tools in your actual online Steam installation as to prevent unlocking achievements, corrupting your savefile and cheating in the leaderboards. You should make a copy of your game somewhere else and install Mr. Goldbergs Steam Emulator in the game directory.
+1. You are strongly discouraged from using any modding tools in your actual online Steam installation as to prevent unlocking achievements, corrupting your savefile and cheating in the leaderboards. You should make a copy of your game somewhere else and install  (Mr. Goldbergs Steam Emulator)[https://gitlab.com/Mr_Goldberg/goldberg_emulator/-/releases] in the game directory.
 2. That being said, you can *probably* use texture mods online in Steam just fine.
 3. Always create a backup of your local save file (i.e. savegame.sav) by copying it to a safe location.
 4. Backing up your Spel2.exe is not necessary when using Playlunky as it does not modify the executable.
