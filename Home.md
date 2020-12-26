@@ -15,11 +15,16 @@
 ## Installing Mods
 1. Download a mod from [spelunky.fyi](https://spelunky.fyi/mods/)
 2. Place the contents of the mod into a subfolder in `Spelunky 2/Mods/Packs` (you might need to create these folders if you have no mods installed)
+Alternatively you can just place the zipped mod directly into the `Spelunky 2/Mods/Packs` folder.
 3. Some mods may require you to rename the files that they ship, so always refer to the instructions that come with the mod
-4. You should now have a folder inside the Packs folder, named after the mod you downloaded, for example `Spelunky 2/Mods/Packs/Cat Spelunker`
-5. Launch the game through `playlunky_launcher.exe` to enjoy your mod.
+4. You should now have a folder or a zip inside the Packs folder, named after the mod you downloaded, for example `Spelunky 2/Mods/Packs/Cat Spelunker` or `Spelunky 2/Mods/Packs/Cat Spelunker.zip`
+5. Launch the game through `playlunky_launcher.exe`, this will automatically install your mod. For larger mods the installation may take a while, if nothing seems to happen report a bug.
+6. Enjoy your mod every time you launch the game through `playlunky_launcher.exe`.
 
 ## Creating Mods
 This tool is not sufficient for creating mods. You will instead need [Modlunky](github.com/spelunky-fyi/modlunky2/wiki), follow the instructions in their wiki. 
 When developing mods while using Playlunky however you do not need to repack the executable whenever you change your assets (i.e. skip the step "Repacking with Modlunky 2").
 If you are ready to share your mod make sure you delete the ".db" folder in your mod folder before zipping it up.
+
+### Reporting Bugs or Requesting Features
+If you find any bugs that appear related to your usage with Playlunky or it is missing some features that you absolutely need, head to the [Issues](https://github.com/Malacath-92/Playlunky/issues) page, look through the existing issues to see if it has already been reported and if not create an issue. When reporting bugs always attach your games log file, found in the Spelunky 2 installation directory and named `spelunky.log`.
