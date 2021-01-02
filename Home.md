@@ -45,7 +45,18 @@ Journal Entry
 ```
 
 ## Shader Mods
-To mod shaders place a `shaders_mod.hlsl` file into your mod folder that contains only the functions that you want to modify. For now it is only supported to modify functions, not add them. Also make sure that you copy the exact same signature from the original `shaders.hlsl` file, Playlunky does not properly parse the code but only matches strings.
+To mod shaders place a `shaders_mod.hlsl` file into your mod folder that contains only the functions that you want to modify. For now it is only supported to modify functions, not add them. Also make sure that you copy the exact same signature from the original `shaders.hlsl` file, Playlunky does not properly parse the code but only matches strings. An example would be this `shaders_mod.hsls` which inverts all colors in-game (thanks @Dregu):
+```hlsl
+float3 Grading_Helper(float3 color, Texture2D LUT) {
+	float slice;
+	float sliceLerp = modf(color.b * (LUT_SIZE - 1.f), slice);
+	float3 sliceColor1 = LUT.SampleLevel(smoothClampingSamplerState, LUT_Helper(color.r, color.g, slice + 0.f), 0).rgb;
+	float3 sliceColor2 = LUT.SampleLevel(smoothClampingSamplerState, LUT_Helper(color.r, color.g, slice + 1.f), 0).rgb;
+
+	// The next line was changed to return 1.f - color
+	return 1.f - lerp(sliceColor1, sliceColor2, sliceLerp);
+}
+```
 
 ## String Mods
 _Modding only select strings is fully supported in Playlunky but no extractor exists as of yet that can help in procuring the base hashes of strings._
