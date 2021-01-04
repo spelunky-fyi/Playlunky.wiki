@@ -37,11 +37,11 @@ When creating a character mod you may opt to add a small sticker (what is found 
 Sticker:
     Tile Position:  8x14
     Pixel Position: 1024x1792
-    Pixel Size:     80x80`
+    Pixel Size:     128x128 (equals a 1x1 tile)
 Journal Entry
     Tile Position:  9x14
     Pixel Position: 1152x1792
-    Pixel Size:     160x160` (note this overlaps with three adjacent empty tiles).
+    Pixel Size:     256x256 (equals a 2x2 tile)
 ```
 
 ## Shader Mods
@@ -59,17 +59,19 @@ float3 Grading_Helper(float3 color, Texture2D LUT) {
 ```
 
 ## String Mods
-_Modding only select strings is fully supported in Playlunky but no extractor exists as of yet that can help in procuring the base hashes of strings._
-To mod only select strings add a `strings00_mod.str` file (or the equivalent for any of the other 8 string files) and place for each string you want to change one line in that file of the pattern `[hash of original english string]: [new string]`. Empty lines as well as lines starting with `#` are ignored. An example would be the following `strings00.str` which modifies the strings in the main menu:
+
+To mod only select strings first extract your exe with [Modlunky](https://github.com/spelunky-fyi/modlunky2/releases) v0.6.4 or higher. Then find inside the Extracted folder a file named `strings00_hashed.str`. Add a `strings00_mod.str` file to your mod folder (or the equivalent for any of the other 7 valid string files) and copy for each string you want to change the corresponding line from `strings00_hashed.str` into your file. Now change only the part after the `:` for each line while leaving the hex code at the beginning of the line intact. Empty lines as well as lines starting with `#` are ignored. An example would be the following `strings00.str` which modifies the strings in the main menu:
 ```
 # Main Menu
-0x3f2ef8d8: Deth
-0x38b0d081: Deth Together
-0x361d77c6: For Dummies
-0x45828a5e: How Bad am I
-0x9ee2eb06: Meself
-0x874447b3: Real Deth
+0x49054a7e: Deth
+0xa1023681: Deth Together
+0xfe203cc2: For Dummies
+0x34906f28: How Bad am I
+0x8ca20866: Meself
+0x9a19dfba: Real Deth
 ```
+When translating a mod to another language you can just copy the whole `strings00_mod.str` file, change the number on it to the corresponding language and change the strings. The hex code at the beginning of the line is the same for each language.
+
 
 # Reporting Bugs or Requesting Features
 If you find any bugs that appear related to your usage with Playlunky or it is missing some features that you absolutely need, head to the [Issues](https://github.com/Malacath-92/Playlunky/issues) page, look through the existing issues to see if it has already been reported and if not create an issue. When reporting bugs always attach your games log file, found in the Spelunky 2 installation directory and named `spelunky.log`.
