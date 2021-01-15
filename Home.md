@@ -17,7 +17,7 @@
 2. Place the contents of the mod into a subfolder in `Spelunky 2/Mods/Packs` (you might need to create these folders if you have no mods installed)
 <br>Alternatively you can just place the zipped mod directly into the `Spelunky 2/Mods/Packs` folder.
 3. Some mods may require you to rename the files that they ship, so always refer to the instructions that come with the mod.
-4. You should now have a folder or a zip inside the Packs folder, named after the mod you downloaded, for example `Spelunky 2/Mods/Packs/Cat Spelunker` or `Spelunky 2/Mods/Packs/Cat Spelunker.zip`.
+4. You should now have a folder or a zip inside the Packs folder, named after the mod you downloaded, for example `Spelunky 2/Mods/Packs/Cat Spelunker` or `Spelunky 2/Mods/Packs/Cat Spelunker.zip`. Don't put loose files directly into the `Packs` folder, if the mod you downloaded is just a single file just create your own folder with a random name.
 5. Launch the game through `playlunky_launcher.exe`, this will automatically install your mod. For larger mods (such as `fingerspit's Remix Mod`) the installation may take a while since Playlunky has to convert all files to a format usable by the base game. Give it a few minutes, if nothing seems to happen report a bug.
 6. Enjoy your mod every time you launch the game through `playlunky_launcher.exe`.
 
