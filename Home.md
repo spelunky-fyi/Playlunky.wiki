@@ -8,7 +8,7 @@
 
 # Usage
 ## Installing Playlunky
-1. Download the latest release [here](https://github.com/Malacath-92/Playlunky/releases) after making sure that it is compatible with your installed version of Spelunky 2 (see the upper right corner in the main menu). Do not download the source code, you want `palylunky.zip`.
+1. Download the latest release [here](https://github.com/spelunky-fyi/Playlunky/releases) after making sure that it is compatible with your installed version of Spelunky 2 (see the upper right corner in the main menu). Do not download the source code, you want `palylunky.zip`.
 2. Extract the downloaded zip file to your Spelunky 2 installation folder, usually `C:\Program Files (x86)\Steam\SteamApps\common\Spelunky 2`.
 3. Run `playlunky_launcher.exe` if you want to start the game with mods, run `Spel2.exe` directly or through Steam to disable mods. 
 
@@ -74,4 +74,4 @@ When translating a mod to another language you can just copy the whole `strings0
 
 
 # Reporting Bugs or Requesting Features
-If you find any bugs that appear related to your usage with Playlunky or it is missing some features that you absolutely need, head to the [Issues](https://github.com/Malacath-92/Playlunky/issues) page, look through the existing issues to see if it has already been reported and if not create an issue. When reporting bugs always attach your games log file, found in the Spelunky 2 installation directory and named `spelunky.log`.
+If you find any bugs that appear related to your usage with Playlunky or it is missing some features that you absolutely need, head to the [Issues](https://github.com/spelunky-fyi/Playlunky/issues) page, look through the existing issues to see if it has already been reported and if not create an issue. When reporting bugs always attach your games log file, found in the Spelunky 2 installation directory and named `spelunky.log`.
