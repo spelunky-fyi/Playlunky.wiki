@@ -13,6 +13,12 @@
 3. Run `playlunky_launcher.exe` if you want to start the game with mods, run `Spel2.exe` directly or through Steam to disable mods. 
 
 ## Installing Mods
+### Via the Installer
+1. Download a mod from [spelunky.fyi](https://spelunky.fyi/mods/).
+2. Drag and drop the downloaded file (might be a `.png` or a `.zip`, it doesn't matter) onto `playlunky_installer.exe` (the one with the blueish icon)
+3. Wait for it to say `Installation was successfull...`
+4. Enjoy your mod every time you launch the game through `playlunky_launcher.exe`.
+### Manually
 1. Download a mod from [spelunky.fyi](https://spelunky.fyi/mods/).
 2. Place the contents of the mod into a subfolder in `Spelunky 2/Mods/Packs` (you might need to create these folders if you have no mods installed)
 <br>Alternatively you can just place the zipped mod directly into the `Spelunky 2/Mods/Packs` folder.
