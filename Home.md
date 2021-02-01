@@ -37,7 +37,20 @@ This tool is not sufficient for creating mods. You will instead need [Modlunky](
 When developing mods while using Playlunky however you do not need to repack the executable whenever you change your assets (i.e. skip the step "Repacking with Modlunky 2"). Also note that Playlunky will automatically organize files in your mod, meaning it might move files to different folders within your mods directory after you created them. This usually just means it will place textures into `Data/Textures` and levels into `Data/Levels`.
 If you are ready to share your mod make sure you delete the ".db" folder in your mod folder before zipping it up.
 
+## Sprite Mods using Entity Sprite Sheets
+Modlunky2 has the option to generate entity sprite sheets during the extraction process, look for a checkbox labeled "Create Entity Sprites". These sprite sheets will be placed in `Data/Textures/Entities` and their file names always end in `_full`. Those sprite sheets contain all sprites used by one entity (i.e. stickers, journal entries, animations) and no other sprites. For example `turkey_full.png` contains the turkey animations, the turkey journal image, the cooked turkey in-game sprite and the cooked turkey journal image. Compare this to `mounts.png` which contains all mounts and none of the extra sprites.
+
+You can modify these entity sprite sheets like any regular sprite sheet and place it into your mod, Playlunky will then automatically generate the files the game requires (e.g. in the case of a modded turkey it will generate `journal_entry_mons.png`, `journal_entry_items.png`, `items.png` and `mounts.png`). This generation takes all enabled mods into account and respects specified load order.
+
+The reason for those entity sprite sheets existence is simply to allow modding entities in a more fine grained way. A mod could previously not modify the turkey without also blocking other mods from modifying qilin. This will thus be extended to other monsters and NPCs down the line. For now it is only available for mounts, pets and characters.
+
+The `_grid.png` files that are generated next to the `_full.png` files can be used a guides to make sure sprites stay within their allotted space.
+
 ## Character Mods
+### Using Entity Sprites
+See [Sprite Mods using Entity Sprite Sheets](#sprite-mods-using-entity-sprite-sheets)
+
+### The old Way
 When creating a character mod you may opt to add a small sticker (what is found in `journal_stickers.png`) and a journal entry (what is found in `journal_entry_people.png`) for your character. Do this by changing those two files and deleting everything but the sticker/entry you changed or by adding the sticker directly to your `char_***.png` sprite sheets. In the latter case place the graphics to the right of the petting  at the following tiles with the given sizes:
 ```
 Sticker:
