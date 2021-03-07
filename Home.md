@@ -7,7 +7,11 @@
 6. *Do not report modding related bugs to Blitworks.*
 
 # Usage
-## Installing Playlunky
+
+## Playlunky ❤️'s Modlunky
+Playlunky is integrated within Modlunky 2 as of version 0.11.0, which means you can download and use Playlunky from an actual user interface. So download Modlunky 2 rather than directly downloading Playlunky. To do so, just download Modlunky, start it up, navigate to the Playlunky tab, select the newest version of Playlunky on the top right, press download. The rest of the interface lets you disable mods, change load order of mods and set settings. See [Additional Features](#additional_features) for a description of those features.
+
+## Installing Playlunky without Modlunky (don't)
 1. Download the latest release [here](https://github.com/spelunky-fyi/Playlunky/releases) after making sure that it is compatible with your installed version of Spelunky 2 (see the upper right corner in the main menu). Do not download the source code, you want `palylunky.zip`.
 2. Extract the downloaded zip file to your Spelunky 2 installation folder, usually `C:\Program Files (x86)\Steam\SteamApps\common\Spelunky 2`.
 3. Run `playlunky_launcher.exe` if you want to start the game with mods, run `Spel2.exe` directly or through Steam to disable mods. 
@@ -28,12 +32,21 @@
 6. Enjoy your mod every time you launch the game through `playlunky_launcher.exe`.
 
 ## Additional Features
+
+### Disabling Mods
 To declare what order mods should be loaded in (e.g. when two mods replace the same file from the base game and you prefer one over the other) open the file `Spelunky 2/Mods/Packs/load_order.txt` and just sort the mods in the order you want them to load in. Make sure every line contains exactly one mod name.
 
+### Load Order of Mods
 Also using `load_order.txt` you can disable mods by prefixing their name with `--`, aka two minus signs.
 
+### Playlunky Settings
+Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has settings you can turn on and off simply by changing the word after the `=` sign. The available settings are the following.
+- random_character_select: If this setting is on, when loading a character file, e.g. `char_black.png`, Playlunky will ignore load order and instead load char_black.png from a random mod, among all mods that ship with this file. Mods that ship char_black_full.png are only supported from v0.6.0 and later.
+- enable_loose_audio_files: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
+- cache_decoded_audio_files: If enabled Playlunky will cache decoded loose audio files, which will speed up startup time after first load but requires more space on your hard drive.
+
 # Creating Mods
-This tool is not sufficient for creating mods. You will instead need [Modlunky](github.com/spelunky-fyi/modlunky2/wiki), follow the instructions in their wiki. 
+This tool is not sufficient for creating mods. You will instead need [Modlunky 2](github.com/spelunky-fyi/modlunky2/wiki), follow the instructions in their wiki. 
 When developing mods while using Playlunky however you do not need to repack the executable whenever you change your assets (i.e. skip the step "Repacking with Modlunky 2"). Also note that Playlunky will automatically organize files in your mod, meaning it might move files to different folders within your mods directory after you created them. This usually just means it will place textures into `Data/Textures`, levels into `Data/Levels` and audio into `soundbank`.
 If you are ready to share your mod make sure you delete the ".db" folder in your mod folder before zipping it up.
 
