@@ -33,10 +33,10 @@ Playlunky is integrated within Modlunky 2 as of version 0.11.0, which means you 
 
 ## Additional Features
 
-### Disabling Mods
+### Load Order of Mods
 To declare what order mods should be loaded in (e.g. when two mods replace the same file from the base game and you prefer one over the other) open the file `Spelunky 2/Mods/Packs/load_order.txt` and just sort the mods in the order you want them to load in. Make sure every line contains exactly one mod name.
 
-### Load Order of Mods
+### Disabling Mods
 Also using `load_order.txt` you can disable mods by prefixing their name with `--`, aka two minus signs.
 
 ### Playlunky Settings
