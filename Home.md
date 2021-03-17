@@ -111,6 +111,12 @@ To mod only select strings first extract your exe with [Modlunky](https://github
 ```
 When translating a mod to another language you can just copy the whole `strings00_mod.str` file, change the number on it to the corresponding language and change the strings. The hex code at the beginning of the line is the same for each language.
 
+## Script Mods
+
+As of v0.7.0 Playlunky supports the same scripts that Overlunky supports. This functionality is still in development and subject to break. Playlunky will also not always be up to date with the latest and greatest Overlunky Whip builds, so it is recommended to develop scripts with Overlunky and only release them for Playlunky use when those features make it into Playlunky, or instruct your users to use Overlunky as well.
+
+Currently only one script per mod pack is loaded, it has to be named `main.lua` and can't require any other scripts. Other than that the same restrictions and API apply as does for Overlunky. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing Ctrl + F4. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
+
 
 # Reporting Bugs or Requesting Features
 If you find any bugs that appear related to your usage with Playlunky or it is missing some features that you absolutely need, head to the [Issues](https://github.com/spelunky-fyi/Playlunky/issues) page, look through the existing issues to see if it has already been reported and if not create an issue. When reporting bugs always attach your games log file, found in the Spelunky 2 installation directory and named `spelunky.log`.
