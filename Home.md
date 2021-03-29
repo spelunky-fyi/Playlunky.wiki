@@ -41,9 +41,14 @@ Also using `load_order.txt` you can disable mods by prefixing their name with `-
 
 ### Playlunky Settings
 Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has settings you can turn on and off simply by changing the word after the `=` sign. The available settings are the following.
-- random_character_select: If this setting is on, when loading a character file, e.g. `char_black.png`, Playlunky will ignore load order and instead load char_black.png from a random mod, among all mods that ship with this file. Mods that ship char_black_full.png are only supported from v0.6.0 and later.
-- enable_loose_audio_files: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
-- cache_decoded_audio_files: If enabled Playlunky will cache decoded loose audio files, which will speed up startup time after first load but requires more space on your hard drive.
+- `enable_loose_file_warning`: Enables the warning you get when you have loose files in your `Spelunky 2/Packs` folder. This warning is intended for new users to reveal one potential mistake they are making, so it makes sense to disable this when you already know what you are doing.
+- `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
+- `enable_loose_audio_files`: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
+- `cache_decoded_audio_files`: If enabled Playlunky will cache decoded loose audio files, which will speed up startup time after first load but requires more space on your hard drive.
+- `random_character_select`: If this setting is on, when loading a character file, e.g. `char_black.png`, Playlunky will ignore load order and instead load char_black.png from a random mod, among all mods that ship with this file. Mods that ship char_black_full.png are only supported from v0.6.0 and later.
+- `generate_character_journal_stickers`: If enabled a sticker is generated for old style character mods.
+- `generate_character_journal_entries`: If enabled a journal sprite is generated for old style character mods.
+- `generate_sticker_pixel_art`: If enabled together with `generate_character_journal_stickers` the generated sticker will have a crude pixel art in the style of vanilla stickers.
 
 # Creating Mods
 This tool is not sufficient for creating mods. You will instead need [Modlunky 2](github.com/spelunky-fyi/modlunky2/wiki), follow the instructions in their wiki. 
@@ -68,20 +73,7 @@ The `_grid.png` files that are generated next to the `_full.png` files can be us
 
 ## Character Mods
 ### Using Entity Sprites
-See [Sprite Mods using Entity Sprite Sheets](#sprite-mods-using-entity-sprite-sheets)
-
-### The old Way
-When creating a character mod you may opt to add a small sticker (what is found in `journal_stickers.png`) and a journal entry (what is found in `journal_entry_people.png`) for your character. Do this by changing those two files and deleting everything but the sticker/entry you changed or by adding the sticker directly to your `char_***.png` sprite sheets. In the latter case place the graphics to the right of the petting  at the following tiles with the given sizes:
-```
-Sticker:
-    Tile Position:  8x14
-    Pixel Position: 1024x1792
-    Pixel Size:     128x128 (equals a 1x1 tile)
-Journal Entry
-    Tile Position:  9x14
-    Pixel Position: 1152x1792
-    Pixel Size:     256x256 (equals a 2x2 tile)
-```
+See [Sprite Mods using Entity Sprite Sheets](#sprite-mods-using-entity-sprite-sheets), with regular character sprite sheets users get a generated sticker and journal entry.
 
 ## Shader Mods
 To mod shaders place a `shaders_mod.hlsl` file into your mod folder that contains only the functions that you want to modify. For now it is only supported to modify functions, not add them. Also make sure that you copy the exact same signature from the original `shaders.hlsl` file, Playlunky does not properly parse the code but only matches strings. An example would be this `shaders_mod.hsls` which inverts all colors in-game (thanks @Dregu):
