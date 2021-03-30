@@ -42,17 +42,17 @@ Also using `load_order.txt` you can disable mods by prefixing their name with `-
 ### Playlunky Settings
 Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has settings you can turn on and off simply by changing the word after the `=` sign. The available categories and their settings are the following.
 
-[general_settings]
+`[general_settings]`
 - `enable_loose_file_warning`: Enables the warning you get when you have loose files in your `Spelunky 2/Packs` folder. This warning is intended for new users to reveal one potential mistake they are making, so it makes sense to disable this when you already know what you are doing.
 
-[script_settings]
+`[script_settings]`
 - `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
 
-[audio_settings]
+`[audio_settings]`
 - `enable_loose_audio_files`: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
 - `cache_decoded_audio_files`: If enabled Playlunky will cache decoded loose audio files, which will speed up startup time after first load but requires more space on your hard drive.
 
-[sprite_settings]
+`[sprite_settings]`
 - `random_character_select`: If this setting is on, when loading a character file, e.g. `char_black.png`, Playlunky will ignore load order and instead load char_black.png from a random mod, among all mods that ship with this file. Mods that ship char_black_full.png are only supported from v0.6.0 and later.
 - `generate_character_journal_stickers`: If enabled a sticker is generated for old style character mods.
 - `generate_character_journal_entries`: If enabled a journal sprite is generated for old style character mods.
