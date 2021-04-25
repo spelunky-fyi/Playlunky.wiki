@@ -44,11 +44,11 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 
 `[general_settings]`
 - `enable_loose_file_warning`: Enables the warning you get when you have loose files in your `Spelunky 2/Packs` folder. This warning is intended for new users to reveal one potential mistake they are making, so it makes sense to disable this when you already know what you are doing.
+- `speedrun_mode`: Automatically blocks all mods other than character mods. This means you can enable this if you want to do a speedrun that is legal according to the current rules.
+- `disable_caching`: Disables caching of mod data, so every time Playlunky starts all conversions and merging of files will happen as if you just freshly installed your mods.
 
 `[script_settings]`
 - `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
-- `speedrun_mode`: Automatically blocks all mods other than character mods. This means you can enable this if you want to do a speedrun that is legal according to the current rules.
-- `disable_caching`: Disables caching of mod data, so every time Playlunky starts all conversions and merging of files will happen as if you just freshly installed your mods.
 
 `[audio_settings]`
 - `enable_loose_audio_files`: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
