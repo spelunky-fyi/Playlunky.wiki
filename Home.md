@@ -47,6 +47,8 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 
 `[script_settings]`
 - `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
+- `speedrun_mode`: Automatically blocks all mods other than character mods. This means you can enable this if you want to do a speedrun that is legal according to the current rules.
+- `disable_caching`: Disables caching of mod data, so every time Playlunky starts all conversions and merging of files will happen as if you just freshly installed your mods.
 
 `[audio_settings]`
 - `enable_loose_audio_files`: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
@@ -110,6 +112,17 @@ To mod only select strings first extract your exe with [Modlunky](https://github
 0x9a19dfba: Real Deth
 ```
 When translating a mod to another language you can just copy the whole `strings00_mod.str` file, change the number on it to the corresponding language and change the strings. The hex code at the beginning of the line is the same for each language.
+
+### Character Names
+Character names are handled in a slightly different way by the game, as you might notice when changing them in the string table. Their name in the character select screen will not change. The reason for that being that the character names are embedded in the Spel2.exe file where you would be able to find a full name and a short name for each character, e.g. `Margaret Tunnel` as the full name and `Margaret` as the short name. To modify these you have to provide a file names `char_{color}.name` where `{color}` is the associated color for your character mod. The file contains only the full name of the character, for example:
+```
+Margaret Tunnel
+```
+Playlunky will automatically infer the short name by taking only the first word, i.e. here `Margaret`. Alternatively you can explicitly define full name and short name as here:
+```
+FullName: Margaret Tunnel
+ShortName: Margaret
+```
 
 ## Script Mods
 
