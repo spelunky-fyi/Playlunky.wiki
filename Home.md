@@ -121,7 +121,7 @@ Margaret Tunnel
 Playlunky will automatically infer the short name by taking only the first word, i.e. here `Margaret`. Alternatively you can explicitly define full name and short name as here:
 ```
 FullName: Margaret Tunnel
-ShortName: Margaret
+ShortName: Maggy
 ```
 
 ## Script Mods
