@@ -85,6 +85,29 @@ The `_grid.png` files that are generated next to the entity sheets can be used a
 ### Using Entity Sprites
 See [Sprite Mods using Entity Sprite Sheets](#sprite-mods-using-entity-sprite-sheets), with regular character sprite sheets users get a generated sticker and journal entry.
 
+### Character Property Mods
+In addition to the sprite sheets characters have other properties such as their name, gender and color. Those have to be modded in a novel way which Playlunky introduced via a `.json` file.
+
+To do this for your sprite mod `char_{color}.png` create a file `char_{color}.json` and fill it with the following json data:
+```json
+{
+    "full_name": "Extra Pink Pilot",
+    "short_name": "EP Pilot",
+    "color": "0xFF307B",
+    "gender": "female"
+}
+```
+Now change the values to the right of the colon on each line to your desired values.
+
+#### Full Name
+This can be a maximum of 24 characters, anything else will be truncated.
+#### Short Name
+This is the name appearing in character select. It can be a maximum of 12 characters, anything else will be truncated.
+#### Color
+This determines the color of the heart during gameplay as well as the color of constellations. It can be of several formats, either a hex-code as in the example or a json array of floats `"color": [ 0.8, 0.3, 0.4 ]` or lastly a json object containing floats `"color": { "red": 0.8, "green": 0.3, "blue": 0.4 }`. Pick whatever you prefer, none of the three options is superior.
+#### Gender
+This affects some dialogue in the game, for example being referred to as King or Queen. This is either `"female"` or `"male"`, anything that can not be recognized will fall back to `"female"`. The game does not support any other genders but we support them in spirit  💓 
+
 ## Shader Mods
 To mod shaders place a `shaders_mod.hlsl` file into your mod folder that contains only the functions that you want to modify. For now it is only supported to modify functions, not add them. Also make sure that you copy the exact same signature from the original `shaders.hlsl` file, Playlunky does not properly parse the code but only matches strings. An example would be this `shaders_mod.hsls` which inverts all colors in-game (thanks @Dregu):
 ```hlsl
@@ -113,22 +136,11 @@ To mod only select strings first extract your exe with [Modlunky](https://github
 ```
 When translating a mod to another language you can just copy the whole `strings00_mod.str` file, change the number on it to the corresponding language and change the strings. The hex code at the beginning of the line is the same for each language.
 
-### Character Names
-Character names are handled in a slightly different way by the game, as you might notice when changing them in the string table. Their name in the character select screen will not change. The reason for that being that the character names are embedded in the Spel2.exe file where you would be able to find a full name and a short name for each character, e.g. `Margaret Tunnel` as the full name and `Margaret` as the short name. To modify these you have to provide a file names `char_{color}.name` where `{color}` is the associated color for your character mod. The file contains only the full name of the character, for example:
-```
-Margaret Tunnel
-```
-Playlunky will automatically infer the short name by taking only the first word, i.e. here `Margaret`. Alternatively you can explicitly define full name and short name as here:
-```
-FullName: Margaret Tunnel
-ShortName: Maggy
-```
-
 ## Script Mods
 
 As of v0.7.0 Playlunky supports the same scripts that Overlunky supports. This functionality is still in development and subject to break. Playlunky will also not always be up to date with the latest and greatest Overlunky Whip builds, so it is recommended to develop scripts with Overlunky and only release them for Playlunky use when those features make it into Playlunky, or instruct your users to use Overlunky as well.
 
-Currently only one script per mod pack is loaded, it has to be named `main.lua` and can't require any other scripts. Other than that the same restrictions and API apply as does for Overlunky, with the exception of `require` and `message` not being supported. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing Ctrl + F4. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
+Currently only one script per mod pack is loaded, it has to be named `main.lua` and can't require any other scripts. Other than that the same restrictions and API apply as does for Overlunky. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing Ctrl + F4. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
 
 
 # Reporting Bugs or Requesting Features
