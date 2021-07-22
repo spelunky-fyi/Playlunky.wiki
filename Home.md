@@ -61,8 +61,12 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 - `generate_sticker_pixel_art`: If enabled together with `generate_character_journal_stickers` the generated sticker will have a crude pixel art in the style of vanilla stickers.
 
 # Creating Mods
-This tool is not sufficient for creating mods. You will instead need [Modlunky 2](github.com/spelunky-fyi/modlunky2/wiki), follow the instructions in their wiki. 
+This tool is not sufficient for creating mods. You will instead need [Modlunky 2](github.com/spelunky-fyi/modlunky2/wiki), follow the instructions in their wiki.
+
 When developing mods while using Playlunky however you do not need to repack the executable whenever you change your assets (i.e. skip the step "Repacking with Modlunky 2"). Also note that Playlunky will automatically organize files in your mod, meaning it might move files to different folders within your mods directory after you created them. This usually just means it will place textures into `Data/Textures`, levels into `Data/Levels` and audio into `soundbank`.
+
+Check out [Malacath](https://spelunky.fyi/profile/Malacath/) on spelunky.fyi for a bunch of sample mods for the features that are mentioned below. There are also a number of sample mods for specific scripting features and regularly new ones are uploaded.
+
 If you are ready to share your mod make sure you delete the ".db" folder in your mod folder before zipping it up.
 
 ## Mod Properties
@@ -76,7 +80,7 @@ You can ship your mod with a `mod.json` file for any extended information about 
 }
 ```
 
-### Custom Sprite Mapping
+### [Custom Sprite Mapping](https://spelunky.fyi/mods/m/sample-mod-custom-sprite-map/)
 If you want to change a sprite for example on `items.png` but you want your mod to be compatible with other mods that change a sprite on the same sheet then you can not just place `items.png` into your mod folder, as that will result in only one mod loading said sprite sheet. For this purpose you will have to use custom sprite mapping, which is a set of instructions for Playlunky to copy regions from an image in your mod into a sprite sheet that the game reads. This is expressed in `mod.json` through an object of the following structure (note that json does not support comments, they are here purely for illustrative purpose):
 ```js
 {
@@ -118,7 +122,7 @@ You can also ship your mod with different types of audio files than just `.wav` 
 
 Loading audio files requires Playlunky to do a specific preprocessing step that takes a bit more time than the usual startup (~1s), additionally each audio file has to be decoded into memory which requires additional time (10ms-200ms, depending on file type) and memory (50KB-16MB, depending on file type and length). If you do not want to incur this overhead, maybe because you are extra impatient or have only a tiny amount of memory, there is an option provided in `playlunky.ini` that goes by the name of `enable_loose_audio_files`. If you are only extra impatient you can enable the option `cache_decoded_audio_files` which will save all decoded audio files in a raw format and thus speed up loading audio significantly.
 
-## Sprite Mods using Entity Sprite Sheets
+## [Sprite Mods using Entity Sprite Sheets](https://spelunky.fyi/mods/m/sample-mod-entity-sheets/)
 Modlunky2 has the option to generate entity sprite sheets during the extraction process, look for a checkbox labeled "Create Entity Sprites". These sprite sheets will be placed in `Data/Textures/Entities`. Those sprite sheets contain all sprites used by one entity (i.e. stickers, journal entries, animations) and no other sprites. For example `Mounts/turkey.png` contains the turkey animations, the turkey journal image, the cooked turkey in-game sprite and the cooked turkey journal image. Compare this to `mounts.png` which contains all mounts and none of the extra sprites.
 
 You can modify these entity sprite sheets like any regular sprite sheet and place them into your mod, Playlunky will then automatically generate the files the game requires (e.g. in the case of a modded turkey it will generate `journal_entry_mons.png`, `journal_entry_items.png`, `items.png` and `mounts.png`). This generation takes all enabled mods into account and respects specified load order.
@@ -131,7 +135,7 @@ The `_grid.png` files that are generated next to the entity sheets can be used a
 ### Using Entity Sprites
 See [Sprite Mods using Entity Sprite Sheets](#sprite-mods-using-entity-sprite-sheets), with regular character sprite sheets users get a generated sticker and journal entry.
 
-### Character Property Mods
+### [Character Property Mods](https://spelunky.fyi/mods/m/sample-mod-the-full-character-mod-experience/)
 In addition to the sprite sheets characters have other properties such as their name, gender and color. Those have to be modded in a novel way which Playlunky introduced via a `.json` file.
 
 To do this for your sprite mod `char_{color}.png` create a file `char_{color}.json` and fill it with the following json data:
@@ -154,7 +158,7 @@ This determines the color of the heart during gameplay as well as the color of c
 #### Gender
 This affects some dialogue in the game, for example being referred to as King or Queen. This is either `"female"` or `"male"`, anything that can not be recognized will fall back to `"female"`. The game does not support any other genders but we support them in spirit  💓 
 
-## Shader Mods
+## [Shader Mods](https://spelunky.fyi/mods/m/sample-mod-shader-function/)
 To mod shaders place a `shaders_mod.hlsl` file into your mod folder that contains only the functions that you want to modify. For now it is only supported to modify functions, not add them. Also make sure that you copy the exact same signature from the original `shaders.hlsl` file, Playlunky does not properly parse the code but only matches strings. An example would be this `shaders_mod.hsls` which inverts all colors in-game (thanks @Dregu):
 ```hlsl
 float3 Grading_Helper(float3 color, Texture2D LUT) {
@@ -168,7 +172,7 @@ float3 Grading_Helper(float3 color, Texture2D LUT) {
 }
 ```
 
-## String Mods
+## [String Mods](https://spelunky.fyi/mods/m/sample-mod-custom-strings/)
 
 To mod only select strings first extract your exe with [Modlunky](https://github.com/spelunky-fyi/modlunky2/releases) v0.6.4 or higher. Then find inside the Extracted folder a file named `strings00_hashed.str`. Add a `strings00_mod.str` file to your mod folder (or the equivalent for any of the other 7 valid string files) and copy for each string you want to change the corresponding line from `strings00_hashed.str` into your file. Now change only the part after the `:` for each line while leaving the hex code at the beginning of the line intact. Empty lines as well as lines starting with `#` are ignored. An example would be the following `strings00.str` which modifies the strings in the main menu:
 ```
@@ -182,7 +186,7 @@ To mod only select strings first extract your exe with [Modlunky](https://github
 ```
 When translating a mod to another language you can just copy the whole `strings00_mod.str` file, change the number on it to the corresponding language and change the strings. The hex code at the beginning of the line is the same for each language.
 
-## Script Mods
+## [Script Mods](https://spelunky.fyi/mods/m/remote-bomb-powerup/)
 
 As of v0.7.0 Playlunky supports the same scripts that Overlunky supports. This functionality is still in development and subject to break. Playlunky will also not always be up to date with the latest and greatest Overlunky Whip builds, so it is recommended to develop scripts with Overlunky and only release them for Playlunky use when those features make it into Playlunky, or instruct your users to use Overlunky as well.
 
