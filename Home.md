@@ -65,6 +65,52 @@ This tool is not sufficient for creating mods. You will instead need [Modlunky 2
 When developing mods while using Playlunky however you do not need to repack the executable whenever you change your assets (i.e. skip the step "Repacking with Modlunky 2"). Also note that Playlunky will automatically organize files in your mod, meaning it might move files to different folders within your mods directory after you created them. This usually just means it will place textures into `Data/Textures`, levels into `Data/Levels` and audio into `soundbank`.
 If you are ready to share your mod make sure you delete the ".db" folder in your mod folder before zipping it up.
 
+## Mod Properties
+You can ship your mod with a `mod.json` file for any extended information about your mod. It is completely optional as some of the information in there is not used yet, but there are features that are only accessible through this file. A bare bones version of this file looks as follows:
+```json
+{
+    "author": "Malacath",
+    "name": "Sample Mod",
+    "description": "This is a sample mod.",
+    "version": "1.0",
+}
+```
+
+### Custom Sprite Mapping
+If you want to change a sprite for example on `items.png` but you want your mod to be compatible with other mods that change a sprite on the same sheet then you can not just place `items.png` into your mod folder, as that will result in only one mod loading said sprite sheet. For this purpose you will have to use custom sprite mapping, which is a set of instructions for Playlunky to copy regions from an image in your mod into a sprite sheet that the game reads. This is expressed in `mod.json` through an object of the following structure (note that json does not support comments, they are here purely for illustrative purpose):
+```js
+{
+    // author, name, description, version
+    "image_map": {
+        "path/to/source_image.png": {
+            "path/to/target_image.png": [         // Array of mappings
+                {
+                    "from": [ 0, 0, 512, 128 ],   // Take this region from source_image.png
+                    "to": [ 384, 768, 896, 896 ]  // Copy it into this region in target_image.png
+                }, 
+                {
+                    "from": {                     // Can also be expressed as an object for clarity
+                        "left": 0,
+                        "right": 512,
+                        "top": 128,
+                        "bottom": 256
+                    },
+                    "to": {
+                        "left": 896,
+                        "right": 1048,
+                        "top": 768,
+                        "bottom": 896
+                    }
+                }
+            ]
+        }
+    }
+}
+```
+In the example we mentioned above `"path/to/source_image.png"` would be a path to a mod in your mod folder, e.g. `resources/black_vlads_wings.png`, and `"path/to/target_image.png"` would be `"Data/Textures/items.png"`. The regions given should be understood such that they define a box with `(top, left)` being the exact pixel position of the top-left corner of the region and `(bottom, right)` being the exact pixel position of the bottom-right of the region. So selecting a region in your image editor should give you those coordinates directly, just try to stay grid-aligned in order to not overwrite other mods.
+
+If multiple mods write to the same region in the same image then load order will determine which mod gets to final say.
+
 ## Audio Mods
 As of version 0.8.0 Modlunky 2 extracts the games audio files into the `soundbank` folder, where you will find two folders `ogg` and `wav`. Generally speaking the `wav` folder contains the games SFX and the `ogg` folder contains the games dynamic music snippets.
 From version 0.5.6 of Playlunky it is not necessary anymore to repack these assets into a `.bank` file when modding them, instead you can just place the audio files you changed into your mod folder and run directly with Playlunky. Note that the game still decides in most instances how long a clip is played, thus adding clips longer than the original may cut them off in game.
