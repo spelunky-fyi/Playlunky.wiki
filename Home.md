@@ -17,6 +17,11 @@ Playlunky is integrated within Modlunky 2 as of version 0.11.0, which means you 
 3. Run `playlunky_launcher.exe` if you want to start the game with mods, run `Spel2.exe` directly or through Steam to disable mods. 
 
 ## Installing Mods
+### Via Modlunky
+1. Create an account on [spelunky.fyi](https://spelunky.fyi/mods/), navigate to `Settings`, press `Click to reveal` next to `API Token` and copy the red text
+2. Open Modlunky, go to the `Settings` tab, Press `Update Token`, paste the previously copied text and press `OK`
+3. Navigate to the mod you want to install while Modlunky is open
+4. Press `Install Latest` and wait just a few seconds.
 ### Via the Installer
 1. Download a mod from [spelunky.fyi](https://spelunky.fyi/mods/).
 2. Drag and drop the downloaded file (might be a `.png` or a `.zip`, it doesn't matter) onto `playlunky_installer.exe` (the one with the blueish icon)
@@ -40,7 +45,7 @@ To declare what order mods should be loaded in (e.g. when two mods replace the s
 Also using `load_order.txt` you can disable mods by prefixing their name with `--`, aka two minus signs.
 
 ### Playlunky Settings
-Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has settings you can turn on and off simply by changing the word after the `=` sign. The available categories and their settings are the following.
+Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has settings you can turn on and off simply by changing the word after the `=` sign. Some of these settings can also be modified from Modlunky directly. The available categories and their settings are the following.
 
 `[general_settings]`
 - `enable_loose_file_warning`: Enables the warning you get when you have loose files in your `Spelunky 2/Packs` folder. This warning is intended for new users to reveal one potential mistake they are making, so it makes sense to disable this when you already know what you are doing.
@@ -49,6 +54,8 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 
 `[script_settings]`
 - `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
+- `enable_developer_console`: Enables the [Lua Console](#lua-console)
+- `enable_developer_console`: Defines how many items are saved in the console history
 
 `[audio_settings]`
 - `enable_loose_audio_files`: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
@@ -59,6 +66,11 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 - `generate_character_journal_stickers`: If enabled a sticker is generated for old style character mods.
 - `generate_character_journal_entries`: If enabled a journal sprite is generated for old style character mods.
 - `generate_sticker_pixel_art`: If enabled together with `generate_character_journal_stickers` the generated sticker will have a crude pixel art in the style of vanilla stickers.
+
+`[key_bindings]`
+- `console`: Button to open the console
+- `console_alt`: Alternative button to open the console
+- `console_close`: Alternative button to close the console
 
 # Creating Mods
 This tool is not sufficient for creating mods. You will instead need [Modlunky 2](github.com/spelunky-fyi/modlunky2/wiki), follow the instructions in their wiki.
@@ -192,6 +204,18 @@ As of v0.7.0 Playlunky supports the same scripts that Overlunky supports. This f
 
 Currently only one script per mod pack is loaded, it has to be named `main.lua` and can't require any other scripts. Other than that the same restrictions and API apply as does for Overlunky. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing Ctrl + F4. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
 
+Check the [Lua API Documentation](https://github.com/spelunky-fyi/overlunky/blob/main/docs/script-api.md) for available functionality.
+
+## Lua Console
+
+As of v0.9.0 Playlunky contains the same console as Overlunky. Inside the console you can write and execute any Lua code that you would be able to execute in a Script Mod and Script Mods can additionally export functionality to the console via [`register_console_command`](https://github.com/spelunky-fyi/overlunky/blob/main/docs/script-api.md#register_console_command). The following controls are available:
+- Enable in `playlunky.ini`
+- Open with `~` or `\` for US keyboards, if you don't have a US keyboard just try some buttons (configurable in `playlunky.ini`)
+- Close with those buttons or `ESC` (configurable in `playlunky.ini`)
+- Up & Down Arrow for history, max 20 items in history (configurable in `playlunky.ini`)
+- Tab for autocompletion and completion suggestions
+- Ctrl + Enter for new-line
+- Enter to execute code
 
 # Reporting Bugs or Requesting Features
 If you find any bugs that appear related to your usage with Playlunky or it is missing some features that you absolutely need, head to the [Issues](https://github.com/spelunky-fyi/Playlunky/issues) page, look through the existing issues to see if it has already been reported and if not create an issue. When reporting bugs always attach your games log file, found in the Spelunky 2 installation directory and named `spelunky.log`.
