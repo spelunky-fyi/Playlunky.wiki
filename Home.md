@@ -60,6 +60,7 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 `[audio_settings]`
 - `enable_loose_audio_files`: If enabled allows Playlunky to load loose audio files from mods rather than just loading full soundbank files. Some mods require this setting to be enabled in order to get the full experience. The only reason this is an option is because it will incur a few more seconds of startup time.
 - `cache_decoded_audio_files`: If enabled Playlunky will cache decoded loose audio files, which will speed up startup time after first load but requires more space on your hard drive.
+- `synchronous_update`: If enabled it tells FMOD to update its state synchronously which results in less potential threading errors. This does not mean mixing happens synchronously so performance and audio output should be largely unaffected.
 
 `[sprite_settings]`
 - `random_character_select`: If this setting is on, when loading a character file, e.g. `char_black.png`, Playlunky will ignore load order and instead load char_black.png from a random mod, among all mods that ship with this file. Mods that ship char_black_full.png are only supported from v0.6.0 and later.
