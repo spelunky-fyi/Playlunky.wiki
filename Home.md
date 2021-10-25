@@ -51,6 +51,7 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 - `enable_loose_file_warning`: Enables the warning you get when you have loose files in your `Spelunky 2/Packs` folder. This warning is intended for new users to reveal one potential mistake they are making, so it makes sense to disable this when you already know what you are doing.
 - `speedrun_mode`: Automatically blocks all mods other than character mods. This means you can enable this if you want to do a speedrun that is legal according to the current rules.
 - `disable_caching`: Disables caching of mod data, so every time Playlunky starts all conversions and merging of files will happen as if you just freshly installed your mods.
+- `enable_raw_string_loading`: Allows loading files such as `strings00.str`, disabled by default. This should incentivize everyone to use more `strings00_mod.str` files.
 
 `[script_settings]`
 - `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
@@ -187,7 +188,7 @@ float3 Grading_Helper(float3 color, Texture2D LUT) {
 
 ## [String Mods](https://spelunky.fyi/mods/m/sample-mod-custom-strings/)
 
-To mod only select strings first extract your exe with [Modlunky](https://github.com/spelunky-fyi/modlunky2/releases) v0.6.4 or higher. Then find inside the Extracted folder a file named `strings00_hashed.str`. Add a `strings00_mod.str` file to your mod folder (or the equivalent for any of the other 7 valid string files) and copy for each string you want to change the corresponding line from `strings00_hashed.str` into your file. Now change only the part after the `:` for each line while leaving the hex code at the beginning of the line intact. Empty lines as well as lines starting with `#` are ignored. An example would be the following `strings00.str` which modifies the strings in the main menu:
+To mod only select strings first extract your exe with [Modlunky](https://github.com/spelunky-fyi/modlunky2/releases) v0.6.4 or higher. Then find inside the Extracted folder a file named `strings00_hashed.str`. Add a `strings00_mod.str` file to your mod folder (or the equivalent for any of the other 7 valid string files) and copy for each string you want to change the corresponding line from `strings00_hashed.str` into your file. Now change only the part after the `:` for each line while leaving the hex code at the beginning of the line intact. Empty lines as well as lines starting with `#` are ignored. An example would be the following `strings00_mod.str` which modifies the strings in the main menu:
 ```
 # Main Menu
 0x49054a7e: Deth
