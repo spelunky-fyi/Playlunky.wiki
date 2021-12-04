@@ -81,8 +81,6 @@ When developing mods while using Playlunky however you do not need to repack the
 
 Check out [Malacath](https://spelunky.fyi/profile/Malacath/) on spelunky.fyi for a bunch of sample mods for the features that are mentioned below. There are also a number of sample mods for specific scripting features and regularly new ones are uploaded.
 
-If you are ready to share your mod make sure you delete the ".db" folder in your mod folder before zipping it up.
-
 ## Mod Properties
 You can ship your mod with a `mod.json` file for any extended information about your mod. It is completely optional as some of the information in there is not used yet, but there are features that are only accessible through this file. A bare bones version of this file looks as follows:
 ```json
@@ -164,9 +162,9 @@ To do this for your sprite mod `char_{color}.png` create a file `char_{color}.js
 Now change the values to the right of the colon on each line to your desired values.
 
 #### Full Name
-This can be a maximum of 24 characters, anything else will be truncated.
+Full name, for example first name and last name. But it could just as well be the same as short name.
 #### Short Name
-This is the name appearing in character select. It can be a maximum of 12 characters, anything else will be truncated.
+This is the name appearing in character select, for example just the first name.
 #### Color
 This determines the color of the heart during gameplay as well as the color of constellations. It can be of several formats, either a hex-code as in the example or a json array of floats `"color": [ 0.8, 0.3, 0.4 ]` or lastly a json object containing floats `"color": { "red": 0.8, "green": 0.3, "blue": 0.4 }`. Pick whatever you prefer, none of the three options is superior.
 #### Gender
@@ -204,7 +202,7 @@ When translating a mod to another language you can just copy the whole `strings0
 
 As of v0.7.0 Playlunky supports the same scripts that Overlunky supports. This functionality is still in development and subject to break. Playlunky will also not always be up to date with the latest and greatest Overlunky Whip builds, so it is recommended to develop scripts with Overlunky and only release them for Playlunky use when those features make it into Playlunky, or instruct your users to use Overlunky as well.
 
-Currently only one script per mod pack is loaded, it has to be named `main.lua` and can't require any other scripts. Other than that the same restrictions and API apply as does for Overlunky. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing Ctrl + F4. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
+Currently only one script per mod pack is loaded, it has to be named `main.lua`. Other than that the same restrictions and API apply as does for Overlunky. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing Ctrl + F4. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
 
 Check the [Lua API Documentation](https://github.com/spelunky-fyi/overlunky/blob/main/docs/script-api.md) for available functionality.
 
