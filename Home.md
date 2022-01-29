@@ -52,6 +52,10 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 - `speedrun_mode`: Automatically blocks all mods other than character mods. This means you can enable this if you want to do a speedrun that is legal according to the current rules.
 - `disable_caching`: Disables caching of mod data, so every time Playlunky starts all conversions and merging of files will happen as if you just freshly installed your mods.
 - `enable_raw_string_loading`: Allows loading files such as `strings00.str`, disabled by default. This should incentivize everyone to use more `strings00_mod.str` files.
+- `block_save_game`: Avoids the game saving to your `savegame.sav` file, use this if you want to avoid progress while playing with mods.
+- `use_playlunky_save`: Creates a separate `savegame.sav` and saves/loads to/from that while running Playlunky.
+- `allow_save_game_mods`: Allows loading `savegame.sav` from installed mods.
+- `disable_steam_achievements`: Prevents getting Steam achievements while playing with mods.
 
 `[script_settings]`
 - `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
@@ -68,6 +72,13 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 - `generate_character_journal_stickers`: If enabled a sticker is generated for old style character mods.
 - `generate_character_journal_entries`: If enabled a journal sprite is generated for old style character mods.
 - `generate_sticker_pixel_art`: If enabled together with `generate_character_journal_stickers` the generated sticker will have a crude pixel art in the style of vanilla stickers.
+- `enable_sprite_hot_loading`: Enables Playlunky to automatically reload sprite sheets when they are changed on disk. This is particularly useful when you work on a sprite mod.
+    - `sprite_hot_load_delay`: How many milliseconds Playlunky waits before loading a changed sprite sheet.
+- `enable_customizable_sheets`: Whether customizable sheets should be enabled or not, see See [Customizable Sprite Mods](#customizable-sprite-mods)
+    - `enable_luminance_scaling`: Enables automatic scaling of luminance of customizable sprite mods based on the user-input colors luminance.
+
+`[bug_fixes]`
+- `missing_thorns`: Adds a texture for thorns with 0, 3 or 4 connections.
 
 `[key_bindings]`
 - `console`: Button to open the console
@@ -133,6 +144,21 @@ From version 0.5.6 of Playlunky it is not necessary anymore to repack these asse
 You can also ship your mod with different types of audio files than just `.wav` and `.ogg`, only the actual name of the file matters for resolving it correctly. Supported formats are all those that are supported by [libnyquist](https://github.com/ddiakopoulos/libnyquist#format-support) (`.wav`, `.ogg`, `.opus`, `.wv`, `.mp3`, `.flac`, `.mpc` and `.mpp`) It is advisable not to ship your mods with music files in the `.wav` format because they will be quite large.
 
 Loading audio files requires Playlunky to do a specific preprocessing step that takes a bit more time than the usual startup (~1s), additionally each audio file has to be decoded into memory which requires additional time (10ms-200ms, depending on file type) and memory (50KB-16MB, depending on file type and length). If you do not want to incur this overhead, maybe because you are extra impatient or have only a tiny amount of memory, there is an option provided in `playlunky.ini` that goes by the name of `enable_loose_audio_files`. If you are only extra impatient you can enable the option `cache_decoded_audio_files` which will save all decoded audio files in a raw format and thus speed up loading audio significantly.
+
+## [Customizable Sprite Mods](https://spelunky.fyi/mods/m/sample-mod-customizable-sprite-sheets/)
+If you place a sprite sheet called `some_sheet.png` into your mod you can also place an additional `some_sheet_col.png` into your mod to allow users of your mod to customize the sprite sheet by picking different colors. The rules for this `_col` sheet are simple, it has to contain a small set of unique, solid colors, ideally without any feathered edges. Playlunky will use this sheet to figure out how many colors there are to customize and what the default settings are.
+
+<p align="center">
+    <img src="https://media.spelunky.fyi/mods/preview/01FSH3BSR5E8ZF0FFR4KESY855/01FTJSRWS66GK09MHNKJ5ZZH0P/octopus_col.png" alt="drawing" height="350"/>
+    <img src="https://media.spelunky.fyi/mods/preview/01FSH3BSR5E8ZF0FFR4KESY855/01FSH3BSQHBMDQGAR1VF0Y4Z1F/preview_0.png" alt="drawing" height="350"/>
+</p>
+<div align="center">
+    An example sheet and the customization options is produces.
+</div>
+
+You can also place a `_lumin` sheet that modifies the luminosity of the image, it makes sense when you want to have a default setup that requires modifying the luminosity of the image in addition to the colors.
+
+Note for entity sheets, i.e. those extracted to `Data/Textures/Entities`, you need to include the sheet itself in the mod. For vanilla sheets you do not have to do this. For custom sprite mapped sheets and custom in-engine textures you naturally include it in your mod anyways.
 
 ## [Sprite Mods using Entity Sprite Sheets](https://spelunky.fyi/mods/m/sample-mod-entity-sheets/)
 Modlunky2 has the option to generate entity sprite sheets during the extraction process, look for a checkbox labeled "Create Entity Sprites". These sprite sheets will be placed in `Data/Textures/Entities`. Those sprite sheets contain all sprites used by one entity (i.e. stickers, journal entries, animations) and no other sprites. For example `Mounts/turkey.png` contains the turkey animations, the turkey journal image, the cooked turkey in-game sprite and the cooked turkey journal image. Compare this to `mounts.png` which contains all mounts and none of the extra sprites.
