@@ -184,6 +184,32 @@ float3 Grading_Helper(float3 color, Texture2D LUT) {
 }
 ```
 
+### [Shader Extensions](https://spelunky.fyi/mods/m/sample-mod-composable-shader-mod/)
+An alternative to mod shaders is to just extend them. This would mean that you can write code that only conditionally changes the output of a shader. In the example above, if you wanted to modify the `Grading_Helper` function only in same cases you would instead write:
+```hlsl
+#extends
+bool Grading_Helper(float3 color, Texture2D LUT, out float3 out_value) {
+        // Only mod if colors are "very red"
+        if (color.r > 0.8f) {
+	        float slice;
+	        float sliceLerp = modf(cotlor.b * (LUT_SIZE - 1.f), slice);
+	        float3 sliceColor1 = LUT.SampleLevel(smoothClampingSamplerState, LUT_Helper(color.r, color.g, slice + 0.f), 0).rgb;
+	        float3 sliceColor2 = LUT.SampleLevel(smoothClampingSamplerState, LUT_Helper(color.r, color.g, slice + 1.f), 0).rgb;
+
+	        // The next line was changed to return 1.f - color
+	        out_value = 1.f - lerp(sliceColor1, sliceColor2, sliceLerp);
+                return true;
+        }
+        return false;
+}
+```
+Here the function signature was changed as follows:
+- Change return type to `bool`
+- Add an `out` parameter with the original return type, i.e. here `out float3`
+- Write `#extends` in front of the function
+
+This now means if your function returns `true` then the value in your last parameter will be used as the return value from the original function. The benefit of this approach is that multiple mods can change the same shader, e.g. useful for adding custom heart shaders.
+
 ## [String Mods](https://spelunky.fyi/mods/m/sample-mod-custom-strings/)
 
 To mod only select strings first extract your exe with [Modlunky](https://github.com/spelunky-fyi/modlunky2/releases) v0.6.4 or higher. Then find inside the Extracted folder a file named `strings00_hashed.str`. Add a `strings00_mod.str` file to your mod folder (or the equivalent for any of the other 7 valid string files) and copy for each string you want to change the corresponding line from `strings00_hashed.str` into your file. Now change only the part after the `:` for each line while leaving the hex code at the beginning of the line intact. Empty lines as well as lines starting with `#` are ignored. An example would be the following `strings00_mod.str` which modifies the strings in the main menu:
