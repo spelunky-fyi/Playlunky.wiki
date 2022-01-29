@@ -149,8 +149,8 @@ Loading audio files requires Playlunky to do a specific preprocessing step that 
 If you place a sprite sheet called `some_sheet.png` into your mod you can also place an additional `some_sheet_col.png` into your mod to allow users of your mod to customize the sprite sheet by picking different colors. The rules for this `_col` sheet are simple, it has to contain a small set of unique, solid colors, ideally without any feathered edges. Playlunky will use this sheet to figure out how many colors there are to customize and what the default settings are.
 
 <p align="center">
-    <img src="https://media.spelunky.fyi/mods/preview/01FSH3BSR5E8ZF0FFR4KESY855/01FTJSRWS66GK09MHNKJ5ZZH0P/octopus_col.png" alt="drawing" height="350"/>
-    <img src="https://media.spelunky.fyi/mods/preview/01FSH3BSR5E8ZF0FFR4KESY855/01FSH3BSQHBMDQGAR1VF0Y4Z1F/preview_0.png" alt="drawing" height="350"/>
+    <img src="https://media.spelunky.fyi/mods/preview/01FSH3BSR5E8ZF0FFR4KESY855/01FTJSRWS66GK09MHNKJ5ZZH0P/octopus_col.png" alt="drawing" height="300"/>
+    <img src="https://media.spelunky.fyi/mods/preview/01FSH3BSR5E8ZF0FFR4KESY855/01FSH3BSQHBMDQGAR1VF0Y4Z1F/preview_0.png" alt="drawing" height="300"/>
 </p>
 <div align="center">
     An example sheet and the customization options is produces.
