@@ -79,6 +79,8 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 
 `[bug_fixes]`
 - `missing_thorns`: Adds a texture for thorns with 0, 3 or 4 connections.
+- `missing_pipes`: Adds a texture for pipes with 0, 3 or 4 connections as well as logic for them based on user input. __Warning: This breaks the game in multiplayer, both local and remote!__
+- `out_of_bounds_liquids`: Removes liquid that is out of the bounds of the level, this would otherwise crash the game. Allows for e.g. liquid in ice caves.
 
 `[key_bindings]`
 - `console`: Button to open the console
