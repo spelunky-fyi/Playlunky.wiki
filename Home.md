@@ -49,7 +49,7 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 
 `[general_settings]`
 - `enable_loose_file_warning`: Enables the warning you get when you have loose files in your `Spelunky 2/Packs` folder. This warning is intended for new users to reveal one potential mistake they are making, so it makes sense to disable this when you already know what you are doing.
-- `speedrun_mode`: Automatically blocks all mods other than character mods. This means you can enable this if you want to do a speedrun that is legal according to the current rules.
+- `speedrun_mode`: Automatically blocks all mods other than what is legal by Mossranking rules. This means you can enable this if you want to do a speedrun without having to manually disable specific mods.
 - `disable_caching`: Disables caching of mod data, so every time Playlunky starts all conversions and merging of files will happen as if you just freshly installed your mods.
 - `enable_raw_string_loading`: Allows loading files such as `strings00.str`, disabled by default. This should incentivize everyone to use more `strings00_mod.str` files.
 - `block_save_game`: Avoids the game saving to your `savegame.sav` file, use this if you want to avoid progress while playing with mods.
