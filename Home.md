@@ -56,6 +56,8 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 - `use_playlunky_save`: Creates a separate `savegame.sav` and saves/loads to/from that while running Playlunky.
 - `allow_save_game_mods`: Allows loading `savegame.sav` from installed mods.
 - `disable_steam_achievements`: Prevents getting Steam achievements while playing with mods.
+- `font_file`: Specify what font file to load for the ImGui overlay. The specified font file has to be in your Windows font folder. Valid option is also `"default"`, which will load the default font. Setting is also available for other languages with the suffixes `_ru`, `_jp`, `_ko`, `_zhcn`, `_zhtw` and `_emoji`. The last option supports colored glyphs.
+- `font_scale`: Scale for fonts in the ImGui overlay, defaults to `1.0`, larger values give larger fonts.
 
 `[script_settings]`
 - `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
@@ -238,6 +240,8 @@ Here the function signature was changed as follows:
 
 This now means if your function returns `true` then the value in your last parameter will be used as the return value from the original function. The benefit of this approach is that multiple mods can change the same shader, e.g. useful for adding custom heart shaders.
 
+### Shader Reloading
+If you have enabled the `enable_developer_mode` setting you can edit shaders live, i.e. every time you save a `shaders_mod.hlsl` file in any mod Playlunky will reload shaders with the modification. If shader compilation fails after a reload the previous set of shaders will be used and the compilation error will be displayed.
 ## [String Mods](https://spelunky.fyi/mods/m/sample-mod-custom-strings/)
 
 To mod only select strings first extract your exe with [Modlunky](https://github.com/spelunky-fyi/modlunky2/releases) v0.6.4 or higher. Then find inside the Extracted folder a file named `strings00_hashed.str`. Add a `strings00_mod.str` file to your mod folder (or the equivalent for any of the other 7 valid string files) and copy for each string you want to change the corresponding line from `strings00_hashed.str` into your file. Now change only the part after the `:` for each line while leaving the hex code at the beginning of the line intact. Empty lines as well as lines starting with `#` are ignored. An example would be the following `strings00_mod.str` which modifies the strings in the main menu:
