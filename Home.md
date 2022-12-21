@@ -60,7 +60,7 @@ Next to `playlunky_launcher.exe` you will find `playlunky.ini` which has setting
 - `font_scale`: Scale for fonts in the ImGui overlay, defaults to `1.0`, larger values give larger fonts.
 
 `[script_settings]`
-- `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F4` anywhere while the game is running and accepting input.
+- `enable_developer_mode`: Allows reloading script mods by pressing `Ctrl`+`F5` anywhere while the game is running and accepting input.
 - `enable_developer_console`: Enables the [Lua Console](#lua-console)
 - `enable_developer_console`: Defines how many items are saved in the console history
 
@@ -260,7 +260,7 @@ When translating a mod to another language you can just copy the whole `strings0
 
 As of v0.7.0 Playlunky supports the same scripts that Overlunky supports. This functionality is still in development and subject to break. Playlunky will also not always be up to date with the latest and greatest Overlunky Whip builds, so it is recommended to develop scripts with Overlunky and only release them for Playlunky use when those features make it into Playlunky, or instruct your users to use Overlunky as well.
 
-Currently only one script per mod pack is loaded, it has to be named `main.lua`. Other than that the same restrictions and API apply as does for Overlunky. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing Ctrl + F4. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
+Currently only one script per mod pack is loaded, it has to be named `main.lua`. Other than that the same restrictions and API apply as does for Overlunky. Only mods that are enabled will have their script loaded. A settings menu will be open while in the main menu, it can also be opened anywhere else by pressing `Ctrl` + `F4`. If you want to use Playlunky for developing scripts you can also enable developer mode in `playlunky.ini` which enables reloading scripts by pressing Ctrl + F5. Errors will be displayed along other errors in the top left corner of the screen.
 
 Check the [Lua API Documentation](https://github.com/spelunky-fyi/overlunky/blob/main/docs/script-api.md) for available functionality.
 
